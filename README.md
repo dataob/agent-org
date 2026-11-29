@@ -60,7 +60,7 @@ agent-org/
     │   ├── pm.md                PM
     │   └── member.md            담당
     ├── hooks/
-    │   └── session-tidy.sh      세션 정리 알림 훅
+    │   └── session-tidy.sh      세션 시작·재시작 안내 훅
     ├── skills/                  전역 스킬
     │   ├── org-new-project/     새 프로젝트 만들기
     │   └── org-setup-env/       새 환경에 조직 설정
@@ -120,14 +120,15 @@ agent-org/
 | `pm.md` | 새 프로젝트의 `.agents/roles/PM.md`로 복사해 `< >`를 채운다 |
 | `member.md` | 담당을 만들 때 `<프로젝트>/.agents/roles/<이름>.md`로 복사해 채운다 |
 
-### `agents/hooks/session-tidy.sh` — 세션 정리 훅
+### `agents/hooks/session-tidy.sh` — 세션 시작·재시작 안내 훅
 Claude Code 훅으로 등록해 쓴다.
 
 | 때 | 하는 일 |
 |---|---|
+| 새 세션을 연 직후 | 역할을 정하고 고유 지침과 상태 문서를 먼저 읽으라는 안내 |
 | 세션을 비운 직후 | 고유 지침과 상태 문서를 먼저 읽고 업무 브리핑으로 이어가라는 안내 |
 
-`jq`가 필요하고 파일 크기는 macOS `stat -f %z`로 읽는다(리눅스는 `stat -c %s`). 대화 크기 알림은 기본으로 꺼져 있고, `SESSION_TIDY_STEP_BYTES`(바이트)를 정하면 그 크기마다 정리 알림을 넣는다. 세션별 기록은 홈의 `~/.agents/hooks/.state/`에 쌓인다.
+`jq`가 필요하다. 
 
 ### `agents/skills/` — 전역 스킬
 일하는 "절차". 지침(누구인지)과 섞지 않는다. 필요할 때만 읽힌다.
@@ -148,6 +149,7 @@ Claude Code 훅으로 등록해 쓴다.
 <프로젝트>/
 ├── AGENTS.md            프로젝트 지침 원본: 목표, 오너 결정, 금지, 폴더, 에이전트 명단
 ├── CLAUDE.md            "@AGENTS.md" 한 줄 (Claude Code가 AGENTS.md를 읽게 함)
+├── .env.example         비밀 값 파일 예시(값 없음)
 ├── .gitignore           .env 등 비밀 값 제외
 ├── .claude/
 │   └── skills  →  ../.agents/skills   (링크)
@@ -180,13 +182,12 @@ Claude Code 훅으로 등록해 쓴다.
    ```
 3. 비밀 값 파일 (오너만 편집)
    ```bash
-   mkdir -p ~/.config/secrets && touch ~/.config/secrets/env && chmod 600 ~/.config/secrets/env
+   mkdir -p ~/.config/secrets && cp ~/agent-org/.env.example ~/.config/secrets/env && chmod 600 ~/.config/secrets/env
    ```
 4. 훅 켜기 — `~/.claude/settings.json`의 `hooks`에 합친다.
    ```json
    "hooks": {
-     "UserPromptSubmit": [{"hooks": [{"type": "command", "command": "~/.agents/hooks/session-tidy.sh", "timeout": 10}]}],
-     "SessionStart": [{"matcher": "startup|compact|clear", "hooks": [{"type": "command", "command": "~/.agents/hooks/session-tidy.sh", "timeout": 10}]}]
+     "SessionStart": [{"matcher": "startup|clear", "hooks": [{"type": "command", "command": "~/.agents/hooks/session-tidy.sh", "timeout": 10}]}]
    }
    ```
 5. 조직 홈 세션은 비서관, 프로젝트 폴더의 `00_<프로젝트> PM` 세션은 PM, 그 밖의 세션은 담당으로 동작한다(프로젝트 폴더당 PM은 한 명).
@@ -201,7 +202,7 @@ Claude Code 훅으로 등록해 쓴다.
 |---|---|
 | 링크 | 설정 → 개발자 모드를 켜고, 실행 전에 `export MSYS=winsymlinks:nativestrict`. 안 하면 링크 대신 **사본**이 생겨 저장소 수정이 반영되지 않는다 |
 | 줄바꿈 | 받기 전에 `git config --global core.autocrlf input`. `.sh`가 CRLF로 바뀌면 bash가 실행하지 못한다 |
-| 훅 | `jq` 설치(`winget install jqlang.jq`). `session-tidy.sh`의 `stat -f %z`를 `stat -c %s`로 바꾼다(안 바꾸면 크기 알림이 조용히 꺼진다). `settings.json`의 명령은 `bash ~/.agents/hooks/session-tidy.sh`로 쓴다 |
+| 훅 | `jq` 설치(`winget install jqlang.jq`). `settings.json`의 명령은 `bash ~/.agents/hooks/session-tidy.sh`로 쓴다 |
 | 비밀 값 파일 | `chmod 600`은 효과가 없다. 파일 속성 → 보안에서 본인 계정만 읽게 한다 |
 | 예약 작업 | `launchd`(`~/Library/LaunchAgents`) 대신 작업 스케줄러를 쓴다. `environment.md`도 그 기준으로 채운다 |
 

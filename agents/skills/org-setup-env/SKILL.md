@@ -26,13 +26,12 @@ agent-org 저장소의 일반 지침을 이 환경의 홈 폴더에 연결한다
    - 설치 뒤 `environment.md`를 이 컴퓨터 사실로 채운다(잠자기·정전 후 동작·디스크 암호화·원격 접속·예약 작업). 모르는 것은 오너에게 묻고, 확인 못 한 것은 "확인 안 함"
 4. **비밀 값 파일**: 오너가 직접 만든다. 에이전트는 값을 적거나 열지 않는다.
    ```bash
-   mkdir -p ~/.config/secrets && touch ~/.config/secrets/env && chmod 600 ~/.config/secrets/env
+   mkdir -p ~/.config/secrets && cp ~/agent-org/.env.example ~/.config/secrets/env && chmod 600 ~/.config/secrets/env
    ```
 5. **훅 켜기**: `~/.claude/settings.json`의 `hooks`에 아래를 합친다(기존 설정을 지우지 않는다). 설정 변경이므로 오너 확인 후 한다. 훅은 `jq`가 필요하고 macOS `stat`을 쓴다.
    ```json
    "hooks": {
-     "UserPromptSubmit": [{"hooks": [{"type": "command", "command": "~/.agents/hooks/session-tidy.sh", "timeout": 10}]}],
-     "SessionStart": [{"matcher": "startup|compact|clear", "hooks": [{"type": "command", "command": "~/.agents/hooks/session-tidy.sh", "timeout": 10}]}]
+     "SessionStart": [{"matcher": "startup|clear", "hooks": [{"type": "command", "command": "~/.agents/hooks/session-tidy.sh", "timeout": 10}]}]
    }
    ```
 6. **개인 기록 저장소**(선택): 홈을 원격 없는 git 저장소로 두고 `~/.agents/status.md`, `accounts.md`, `glossary-local.md`만 추적한다.
