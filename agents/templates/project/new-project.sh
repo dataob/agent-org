@@ -6,9 +6,9 @@ set -euo pipefail
 SRC=$(cd "$(dirname "$0")" && pwd)
 DEST=$1
 mkdir -p "$DEST/.agents/roles" "$DEST/.agents/skills" "$DEST/.claude"
-for f in AGENTS.md CLAUDE.md .gitignore .agents/status.md .agents/glossary.md; do
+for f in AGENTS.md CLAUDE.md .gitignore .agents/rules.md .agents/status.md .agents/glossary.md; do
   [ -e "$DEST/$f" ] || cp "$SRC/$f" "$DEST/$f"
 done
 [ -e "$DEST/.agents/roles/PM.md" ] || cp ~/.agents/roles/pm.md "$DEST/.agents/roles/PM.md"
 [ -e "$DEST/.claude/skills" ] || ln -s ../.agents/skills "$DEST/.claude/skills"
-echo "만듦: $DEST (AGENTS.md·PM.md의 <...> 자리를 채우세요)"
+echo "만듦: $DEST (AGENTS.md·.agents/rules.md·PM.md의 <...> 자리를 채우세요)"

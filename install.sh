@@ -24,6 +24,7 @@ link() {  # link <저장소 안 원본> <홈 경로>
 
 link global/CLAUDE.md            .claude/CLAUDE.md
 link global/CLAUDE.md            .codex/AGENTS.md
+link agents/rules.md            .agents/rules.md
 link agents/pm-playbook.md       .agents/pm-playbook.md
 link agents/coding-principles.md .agents/coding-principles.md
 link agents/glossary.md          .agents/glossary.md
