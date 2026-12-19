@@ -1,6 +1,6 @@
 # 프로젝트 작업 지침
 
-전역 규정(`~/.agents/rules.md`)·전역 지침(`~/.claude/CLAUDE.md`)과 함께 적용한다. 이 프로젝트의 강제 규칙은 `.agents/rules.md`(프로젝트 규칙)에 있고 에이전트는 세션 시작 때 그것도 읽는다. 코드를 다루면 `~/.agents/coding-principles.md`도 읽는다. 에이전트는 시작 때 자기 고유 지침(`.agents/roles/`)과 `.agents/status.md`를 읽는다.
+전역 규칙(`~/.agents/rules.md`)·전역 지침(`~/.claude/CLAUDE.md`)과 함께 적용한다. 이 프로젝트의 강제 규칙은 `.agents/rules.md`(프로젝트 규칙)에 있고 에이전트는 세션 시작 때 그것도 읽는다. 코드를 다루면 `~/.agents/coding-principles.md`도 읽는다. 에이전트는 시작 때 자기 고유 지침(`.agents/roles/`)과 `.agents/status.md`를 읽는다.
 
 ## 목표
 
@@ -21,4 +21,4 @@
 |---|---|---|
 | `00_<이름> PM` | 상설 | `.agents/roles/PM.md` |
 
-담당은 필요할 때 임시로 만들고 끝나면 정리한다(규정 제21조). 상설 담당을 두면 이 표에 추가한다.
+담당은 필요할 때 임시로 만들고 끝나면 정리한다(전역 규칙 제21조). 상설 담당을 두면 이 표에 추가한다.
